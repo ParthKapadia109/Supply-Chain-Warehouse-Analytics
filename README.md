@@ -6,9 +6,20 @@ This project analyzes inventory, demand, shipping performance, and suppliers usi
 
 ![DA04 supply chain dashboard preview](outputs/dashboard-preview.png)
 
-[Open the interactive dashboard](outputs/dashboard.html)
+To use the **interactive dashboard**, download the repository with **Code → Download ZIP**, extract it, and open `outputs/dashboard.html` in your browser. The prebuilt dashboard works offline without Python.
 
 The dashboard includes KPI cards, demand and inventory charts, carrier and route comparisons, and a searchable SKU scorecard. You can filter by product type, location, carrier, transport mode, and supplier.
+
+## Skills & Tools
+
+| Skill or tool | How it was used |
+| --- | --- |
+| Python | CSV validation, data transformation, automation, and report generation |
+| SQL and SQLite | Data modeling, aggregation, and eight reusable analytical views |
+| Power BI Desktop, DAX, and Power Query (M) | Interactive reporting, KPI measures, and importing the SKU snapshot |
+| HTML, CSS, and JavaScript | Standalone offline dashboard, responsive layout, filters, charts, and SKU search |
+| Matplotlib | Static dashboard preview generation |
+| Data analytics | Inventory risk, demand mix, carrier and route performance, and supplier analysis |
 
 ## Project Components
 
@@ -33,7 +44,7 @@ Extract the project and double-click `outputs/dashboard.html` to open it in your
 
 ### Rebuild the analysis and dashboard
 
-Open a terminal in the `DA04` folder and run:
+Open a terminal in the extracted repository folder containing `run_dashboard.py` and run:
 
     python run_dashboard.py
 

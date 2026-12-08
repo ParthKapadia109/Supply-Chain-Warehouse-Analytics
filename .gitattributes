@@ -1,0 +1,5 @@
+# Exclude generated dashboard and Power BI artifacts from language statistics.
+outputs/** linguist-generated=true
+powerbi/** linguist-generated=true
+**/__pycache__/** linguist-generated=true
+*.sql linguist-detectable=true
