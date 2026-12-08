@@ -1,0 +1,6 @@
+location,sku_count,stock_units,low_stock_skus,zero_stock_skus
+Kolkata,25,1439,2,0
+Mumbai,22,932,3,0
+Bangalore,18,856,5,1
+Chennai,20,799,4,0
+Delhi,15,751,3,0

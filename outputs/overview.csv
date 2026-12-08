@@ -1,0 +1,2 @@
+sku_count,stock_units,units_sold,reported_revenue,zero_stock_skus,low_stock_skus,avg_shipping_days,slow_shipping_skus,slow_shipping_pct
+100,4777,46099,577604.82,1,17,5.75,33,33.0

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "chart1",
+  "position": {
+    "x": 648,
+    "y": 136,
+    "width": 608,
+    "height": 300
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Supply Chain"
+                    }
+                  },
+                  "Property": "supplier"
+                }
+              },
+              "queryRef": "Supply Chain.supplier",
+              "nativeQueryRef": "supplier",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Supply Chain"
+                    }
+                  },
+                  "Property": "Avg Reported Defect Rate"
+                }
+              },
+              "queryRef": "Supply Chain.Avg Reported Defect Rate",
+              "nativeQueryRef": "Avg Reported Defect Rate",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Supply Chain"
+                  }
+                },
+                "Property": "Avg Reported Defect Rate"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

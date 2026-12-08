@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DA04 · Supply Chain &amp; Warehouse Analytics</title>
+<style>
+:root{color-scheme:light;font:15px system-ui,sans-serif;color:#142938;background:#edf3f4;--muted:#4b6471;--teal:#007e76;--line:#dce7e9;--orange:#a94320}
+*{box-sizing:border-box}body{margin:0}header{background:#102e3a;color:white;padding:2rem max(1.25rem,calc((100vw - 88rem)/2));border-bottom:5px solid #34c0a9}
+header p{margin:0;color:#9be2d6;font-weight:650}h1{font-size:clamp(1.6rem,3vw,2.7rem);line-height:1.12;margin:.45rem 0}main{max-width:90.5rem;margin:auto;padding:1.2rem}
+.filters,.kpis,.layout{display:grid;gap:.8rem;margin-bottom:.9rem}.filters{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));align-items:end;background:#e1edef;padding:.9rem;border-radius:.65rem}
+label{display:grid;gap:.3rem;font-weight:650;font-size:.82rem}select,input,button{font:inherit;color:inherit;background:white;border:1px solid #aebfc6;border-radius:.35rem;padding:.5rem;min-width:0;width:100%}button{cursor:pointer;font-weight:650}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}.card,section{background:white;border:1px solid var(--line);border-radius:.7rem;padding:1rem;min-width:0}.card{border-top:3px solid #269f94}.card.alert{border-top-color:#c25b31}
+dt,.sub,small{color:var(--muted)}dd{margin:.25rem 0 0;font-weight:780;font-size:clamp(1.4rem,2.5vw,2rem);font-variant-numeric:tabular-nums}h2{font-size:1.04rem;margin:0 0 .4rem}.sub{font-size:.82rem;margin:.2rem 0 .9rem}.layout{grid-template-columns:repeat(12,minmax(0,1fr))}.wide{grid-column:span 7}.narrow{grid-column:span 5}.full{grid-column:1/-1}
+.bar{display:grid;grid-template-columns:minmax(5rem,27%) 1fr 5.2rem;align-items:center;gap:.5rem;margin:.55rem 0;font-size:.84rem}.track{height:.64rem;background:#e8eff0;border-radius:1rem;overflow:hidden}.track i{display:block;height:100%;background:var(--teal);border-radius:1rem}.orange .track i{background:#bd5933}.bar strong{text-align:right;font-variant-numeric:tabular-nums}.mix{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}.donut{width:7.7rem;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none}.donut span{display:grid;place-items:center;width:68%;aspect-ratio:1;border-radius:50%;background:white;font-weight:750}.legend{display:grid;gap:.4rem;font-size:.84rem}.swatch{display:inline-block;width:.65rem;height:.65rem;border-radius:50%;margin-right:.45rem}
+.scroll{overflow:auto;max-height:24rem}table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{text-align:left;padding:.48rem .55rem;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:#eaf1f2}tbody tr:nth-child(even){background:#f7fafb}.flag{color:var(--orange);font-weight:750}.tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin:.7rem 0}.empty{color:var(--muted)}footer{color:var(--muted);font-size:.83rem;padding:.5rem 0 1rem}
+@media(max-width:850px){.wide,.narrow{grid-column:1/-1}}@media(max-width:500px){.tools{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.bar{grid-template-columns:5rem 1fr 4rem}}
+</style>
+</head>
+<body>
+<header><p>DA04 · Operations analytics</p><h1>Supply Chain &amp; Warehouse Analytics</h1><p>Inventory, demand, shipping and suppliers</p></header>
+<main>
+<form class="filters" id="filters" aria-label="Dashboard filters">
+<label>Product type<select id="product_type"></select></label>
+<label>Location<select id="location"></select></label>
+<label>Carrier<select id="carrier"></select></label>
+<label>Transport mode<select id="mode"></select></label>
+<label>Supplier<select id="supplier"></select></label>
+<button type="reset">Reset filters</button>
+</form>
+<p class="sub" id="status" role="status"></p>
+<dl class="kpis" id="kpis"></dl>
+<div class="layout">
+<section class="wide"><h2>Demand by product type</h2><p class="sub">Reported units sold</p><div id="demand"></div></section>
+<section class="narrow"><h2>Revenue mix</h2><p class="sub">Share of reported revenue by product type</p><div id="mix" class="mix"></div></section>
+<section class="narrow"><h2>Inventory by location</h2><p class="sub">SKU counts at 10 stock units or fewer</p><div id="inventory" class="orange"></div></section>
+<section class="wide"><h2>Carrier performance</h2><p class="sub">Shipping duration and reported shipping cost by carrier</p><div id="carriers" class="scroll"></div></section>
+<section class="full"><h2>SKU scorecard</h2>
+<div class="tools">
+<label>Search SKU or location<input id="search" type="search" placeholder="e.g. SKU68"></label>
+<label>Stock filter<select id="stock"><option value="all">All stock levels</option><option value="low">Low stock (≤10)</option><option value="zero">Zero stock</option></select></label>
+<label>Rank by<select id="rank"><option value="stock_levels">Lowest stock</option><option value="units_sold">Most units sold</option><option value="revenue">Highest revenue</option><option value="shipping_days">Longest shipping</option></select></label>
+</div><p class="sub" id="sku-status" role="status"></p><div id="scorecard" class="scroll"></div></section>
+<section class="wide"><h2>Transport routes</h2><p class="sub">Compare mode and route combinations alongside their SKU counts</p><div id="routes" class="scroll"></div></section>
+<section class="narrow"><h2>Supplier performance</h2><p class="sub">Reported supplier lead time and inspection results</p><div id="suppliers" class="scroll"></div></section>
+</div>
+<footer>Source: supplied SKU snapshot. Seven days is a shipping benchmark. Sales dates, delivery commitments and currency are unspecified. Averages are weighted by SKU records.</footer>
+<noscript>Enable JavaScript in your browser to use the dashboard.</noscript>
+</main>
+<script type="application/json" id="sku-data"><!-- SKU_DATA --></script>
+<script>/* DASHBOARD_SCRIPT */</script>
+</body>
+</html>

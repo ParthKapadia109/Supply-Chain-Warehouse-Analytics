@@ -1,0 +1,4 @@
+product_type,sku_count,units_sold,unit_share_pct,reported_revenue,stock_units,low_stock_skus
+skincare,40,20731,44.97,241628.16,1608,7
+haircare,34,13611,29.53,174455.39,1644,8
+cosmetics,26,11757,25.5,161521.27,1525,2

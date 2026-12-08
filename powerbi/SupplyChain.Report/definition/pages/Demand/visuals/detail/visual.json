@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "detail",
+  "position": {
+    "x": 24,
+    "y": 452,
+    "width": 1232,
+    "height": 245
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Supply Chain"
+                    }
+                  },
+                  "Property": "product_type"
+                }
+              },
+              "queryRef": "Supply Chain.product_type",
+              "nativeQueryRef": "product_type",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Supply Chain"
+                    }
+                  },
+                  "Property": "customer_demographics"
+                }
+              },
+              "queryRef": "Supply Chain.customer_demographics",
+              "nativeQueryRef": "customer_demographics",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Supply Chain"
+                    }
+                  },
+                  "Property": "SKU Count"
+                }
+              },
+              "queryRef": "Supply Chain.SKU Count",
+              "nativeQueryRef": "SKU Count",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Supply Chain"
+                    }
+                  },
+                  "Property": "Units Sold"
+                }
+              },
+              "queryRef": "Supply Chain.Units Sold",
+              "nativeQueryRef": "Units Sold",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Supply Chain"
+                    }
+                  },
+                  "Property": "Reported Revenue"
+                }
+              },
+              "queryRef": "Supply Chain.Reported Revenue",
+              "nativeQueryRef": "Reported Revenue",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

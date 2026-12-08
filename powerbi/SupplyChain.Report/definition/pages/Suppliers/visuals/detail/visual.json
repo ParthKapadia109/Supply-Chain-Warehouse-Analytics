@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "detail",
+  "position": {
+    "x": 24,
+    "y": 452,
+    "width": 1232,
+    "height": 245
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Supply Chain"
+                    }
+                  },
+                  "Property": "supplier"
+                }
+              },
+              "queryRef": "Supply Chain.supplier",
+              "nativeQueryRef": "supplier",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Supply Chain"
+                    }
+                  },
+                  "Property": "inspection"
+                }
+              },
+              "queryRef": "Supply Chain.inspection",
+              "nativeQueryRef": "inspection",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Supply Chain"
+                    }
+                  },
+                  "Property": "SKU Count"
+                }
+              },
+              "queryRef": "Supply Chain.SKU Count",
+              "nativeQueryRef": "SKU Count",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Supply Chain"
+                    }
+                  },
+                  "Property": "Avg Supplier Lead Days"
+                }
+              },
+              "queryRef": "Supply Chain.Avg Supplier Lead Days",
+              "nativeQueryRef": "Avg Supplier Lead Days",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Supply Chain"
+                    }
+                  },
+                  "Property": "Avg Reported Defect Rate"
+                }
+              },
+              "queryRef": "Supply Chain.Avg Reported Defect Rate",
+              "nativeQueryRef": "Avg Reported Defect Rate",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

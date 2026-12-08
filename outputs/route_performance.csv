@@ -1,0 +1,13 @@
+mode,route,sku_count,avg_shipping_days,slow_shipping_pct,avg_shipping_cost,avg_reported_cost
+Air,Route A,11,5.27,36.36,7.06,527.35
+Air,Route B,7,5.29,14.29,5.27,637.84
+Air,Route C,8,4.75,25.0,5.25,542.35
+Rail,Route A,14,6.36,28.57,4.67,485.05
+Rail,Route B,11,6.64,45.45,6.27,637.04
+Rail,Route C,3,7.33,66.67,6.28,456.94
+Road,Route A,11,5.36,36.36,5.61,539.49
+Road,Route B,13,4.77,15.38,5.53,552.39
+Road,Route C,5,3.2,0.0,5.41,586.54
+Sea,Route A,7,7.57,71.43,3.81,335.68
+Sea,Route B,6,6.5,33.33,4.61,564.34
+Sea,Route C,4,7.25,50.0,7.55,341.78

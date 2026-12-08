@@ -1,0 +1,4 @@
+carrier,sku_count,avg_shipping_days,slow_shipping_skus,slow_shipping_pct,avg_shipping_cost
+Carrier C,29,6.03,12,41.38,5.6
+Carrier A,28,6.14,11,39.29,5.55
+Carrier B,43,5.3,10,23.26,5.51
