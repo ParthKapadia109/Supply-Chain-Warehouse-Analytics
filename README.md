@@ -1,4 +1,4 @@
-# DA04 — Supply Chain & Warehouse Analytics
+# Supply Chain & Warehouse Analytics
 
 This project analyzes inventory, demand, shipping performance, and suppliers using a dataset of 100 SKUs. It uses Python, SQLite, and Power BI.
 
